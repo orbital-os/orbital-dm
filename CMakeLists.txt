@@ -18,6 +18,8 @@ find_library(PAM_LIBRARY pam)
 if(NOT PAM_LIBRARY)
     message(FATAL_ERROR "orbital-dm needs libpam")
 endif()
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(LIBDRM REQUIRED IMPORTED_TARGET libdrm)
 
 set(DM_HELPER_PATH ${CMAKE_INSTALL_FULL_LIBEXECDIR}/orbital-dm-helper)
 set(DM_SESSION_WRAPPER ${CMAKE_INSTALL_FULL_LIBEXECDIR}/orbital-dm-session)
@@ -33,6 +35,7 @@ add_executable(orbital-dm
     daemon/helperprocess.cpp
     daemon/main.cpp
     daemon/sessions.cpp
+    daemon/splashframe.cpp
     daemon/state.cpp
     daemon/terminal.cpp
 )
@@ -40,7 +43,7 @@ target_compile_definitions(orbital-dm PRIVATE
     DM_HELPER_PATH="${DM_HELPER_PATH}"
     DM_SESSION_WRAPPER="${DM_SESSION_WRAPPER}"
 )
-target_link_libraries(orbital-dm PRIVATE orbital-dm-common)
+target_link_libraries(orbital-dm PRIVATE orbital-dm-common PkgConfig::LIBDRM)
 
 # No event loop and no threads: PAM modules and the session's fork run here.
 add_executable(orbital-dm-helper helper/main.cpp)

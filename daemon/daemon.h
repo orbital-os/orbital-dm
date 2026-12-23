@@ -13,6 +13,7 @@
 #include "config.h"
 #include "greeterserver.h"
 #include "helperprocess.h"
+#include "splashframe.h"
 #include "state.h"
 
 namespace dm {
@@ -98,6 +99,11 @@ private:
     // once it ends.
     bool m_relogin = false;
     bool m_bootSplash = false;
+    // The splash's last frame, on screen after plymouth quit until the
+    // compositor draws (see splashframe.h).
+    SplashFrame m_splashFrame;
+    orbital::base::Timer m_splashFramePoll;
+    int m_splashHeldPolls = 0;
     bool m_stopping = false;
     std::shared_ptr<bool> m_alive = std::make_shared<bool>(true);
 };

@@ -15,6 +15,7 @@
 #include "base/process.h"
 
 #include "sessions.h"
+#include "splashframe.h"
 #include "terminal.h"
 
 using namespace orbital;
@@ -61,6 +62,11 @@ static int execute(const std::string &program, const std::vector<std::string> &a
 // How long the splash gets to fill its bar once the system is up.
 static constexpr std::chrono::milliseconds kSplashFinish {450};
 
+// How often the daemon looks whether the held splash frame is still on screen,
+// and how long it holds it at most.
+static constexpr std::chrono::milliseconds kSplashFramePoll {100};
+static constexpr std::chrono::milliseconds kSplashFrameTimeout {60000};
+
 // As GDM does: plymouth gives up the display with its splash left on screen.
 static bool bootSplashRunning()
 {
@@ -75,6 +81,16 @@ Daemon::Daemon(Config config)
 {
     m_greeterRestart.setSingleShot(true);
     m_greeterRestart.onTimeout = [this] { startGreeter(); };
+
+    // The held splash goes once a compositor has replaced it, or after a while
+    // when none does (the console then shows what went wrong).
+    m_splashFramePoll.setInterval(kSplashFramePoll);
+    m_splashFramePoll.onTimeout = [this] {
+        if (m_splashFrame.replaced() || ++m_splashHeldPolls * kSplashFramePoll >= kSplashFrameTimeout) {
+            m_splashFrame.release();
+            m_splashFramePoll.stop();
+        }
+    };
 
     m_server.onCreateSession = [this](const std::string &username) { createSession(username); };
     m_server.onPostAuthMessageResponse = [this](const Json &response) { postAuthMessageResponse(response); };
@@ -143,6 +159,14 @@ bool Daemon::start()
         execute("plymouth", {"update", "--status=orbital-boot-done"});
         std::this_thread::sleep_for(kSplashFinish);
         execute("plymouth", {"deactivate"});
+        // Plymouth's framebuffers go when it quits; a copy of its last frame stays
+        // on screen until the compositor has drawn over it, so the screen never
+        // goes black between the splash and the login screen.
+        if (m_splashFrame.hold()) {
+            execute("plymouth", {"quit", "--retain-splash"});
+            m_splashHeldPolls = 0;
+            m_splashFramePoll.start();
+        }
     }
 
     m_backgrounds.removeStale();
@@ -223,7 +247,7 @@ void Daemon::startGreeter()
         m_greeter->start(m_config.greeterCommand, greeterEnvironment(m_config.greeterVt, m_server.path()));
     };
     m_greeter->onStarted = [this](const std::string &) {
-        if (std::exchange(m_bootSplash, false))
+        if (std::exchange(m_bootSplash, false) && !m_splashFrame.isHeld())
             base::Process::startDetached("plymouth", {"quit", "--retain-splash"});
 
         showGreeter();
@@ -527,7 +551,8 @@ void Daemon::launchSession(PendingStart start)
             // carry over and fade into the desktop.
             bool activated = false;
             if (controlled && std::exchange(m_bootSplash, false)) {
-                execute("plymouth", {"quit", "--retain-splash"});
+                if (!m_splashFrame.isHeld())
+                    execute("plymouth", {"quit", "--retain-splash"});
                 activated = activateSessionKeepingFrame(activeVt(), id);
             } else if (controlled) {
                 activated = activateSession(id);

@@ -8,7 +8,7 @@ After=plymouth-quit.service plymouth-start.service
 OnFailure=plymouth-quit.service
 
 [Service]
-ExecStart=/usr/bin/dot-dm
+ExecStart=/usr/bin/orbital-dm
 # The daemon ends the login screen and the session itself.
 KillMode=mixed
 # Its end takes the login screen and every session with it.

@@ -13,7 +13,7 @@
 
 namespace dm {
 
-// The daemon's side of one dot-dm-helper: a login, then its session.
+// The daemon's side of one orbital-dm-helper: a login, then its session.
 class HelperProcess
 {
 public:

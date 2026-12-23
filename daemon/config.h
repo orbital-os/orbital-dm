@@ -9,12 +9,12 @@ struct Config {
     // Separate VTs keep a session's end off the screen; VT1 has the boot splash.
     int greeterVt = 1;
     int sessionVt = 2;
-    std::string greeterUser = "dot-greeter";
-    std::vector<std::string> greeterCommand = {"/usr/bin/dot-compositor", "--login"};
-    std::string greeterService = "dot-dm-greeter";
-    std::string sessionService = "dot-dm";
+    std::string greeterUser = "orbital-greeter";
+    std::vector<std::string> greeterCommand = {"/usr/bin/orbital-compositor", "--login"};
+    std::string greeterService = "orbital-dm-greeter";
+    std::string sessionService = "orbital-dm";
     std::vector<std::string> sessionDirectories = {"/usr/local/share/wayland-sessions", "/usr/share/wayland-sessions"};
-    std::string defaultSession = "dot-wayland";
+    std::string defaultSession = "orbital-wayland";
     // Logged in without a password once per boot, to `autologinSession` or the
     // default; nobody when empty.
     std::string autologinUser;
@@ -22,12 +22,12 @@ struct Config {
     // The automatic login again whenever its session ends, rather than the
     // login screen; for the live medium, whose user knows no password.
     bool autologinRelogin = false;
-    std::string statePath = "/var/lib/dot-dm/state.conf";
-    std::string backgroundDirectory = "/var/lib/dot-dm/backgrounds";
-    std::string runtimeDirectory = "/run/dot-dm";
+    std::string statePath = "/var/lib/orbital-dm/state.conf";
+    std::string backgroundDirectory = "/var/lib/orbital-dm/backgrounds";
+    std::string runtimeDirectory = "/run/orbital-dm";
 
     // Defaults, overridden by whatever `path` sets.
-    static Config load(const std::string &path = "/etc/dot-dm.conf");
+    static Config load(const std::string &path = "/etc/orbital-dm.conf");
 };
 
 // Splits a command line at white space; double quotes group, and three in a

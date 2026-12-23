@@ -140,7 +140,7 @@ bool Daemon::start()
         // The splash's bar runs to the end before it stops drawing, so it is
         // never left half full while the login screen starts (the Dot splash
         // answers this status; others ignore it).
-        execute("plymouth", {"update", "--status=dot-boot-done"});
+        execute("plymouth", {"update", "--status=orbital-boot-done"});
         std::this_thread::sleep_for(kSplashFinish);
         execute("plymouth", {"deactivate"});
     }

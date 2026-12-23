@@ -12,9 +12,9 @@ add_executable(dm-test
     ../daemon/state.cpp
 )
 target_compile_definitions(dm-test PRIVATE
-    DM_HELPER_PATH="/nonexistent/dot-dm-helper"
-    DM_SESSION_WRAPPER="/nonexistent/dot-dm-session"
+    DM_HELPER_PATH="/nonexistent/orbital-dm-helper"
+    DM_SESSION_WRAPPER="/nonexistent/orbital-dm-session"
 )
 target_include_directories(dm-test PRIVATE ${PROJECT_SOURCE_DIR})
-target_link_libraries(dm-test PRIVATE dot-dm-common GTest::gtest)
+target_link_libraries(dm-test PRIVATE orbital-dm-common GTest::gtest)
 add_test(NAME dm COMMAND dm-test)

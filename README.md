@@ -1,12 +1,12 @@
-# dot-dm
+# orbital-dm
 
 The Dot display manager. It runs the login screen and starts the Wayland
 session the user picks.
 
 ## Dependencies
 
-The base library of [dot-toolkit](https://github.com/dot-linux/dot-toolkit)
-and PAM; `dot-compositor` at runtime. GoogleTest for the tests.
+The base library of [orbital-toolkit](https://github.com/dot-linux/dot-toolkit)
+and PAM; `orbital-compositor` at runtime. GoogleTest for the tests.
 
 ## Build
 
@@ -19,24 +19,24 @@ sudo cmake --install build
 A source install needs the login screen's user once:
 
 ```shell
-sudo adduser --system --group --home /var/lib/dot-greeter dot-greeter
+sudo adduser --system --group --home /var/lib/orbital-greeter orbital-greeter
 ```
 
 ## Enable
 
 ```shell
 sudo systemctl disable sddm
-sudo systemctl enable dot-dm
+sudo systemctl enable orbital-dm
 ```
 
 To log a user in without a password once per boot, as a live system does,
-add to `/etc/dot-dm.conf`:
+add to `/etc/orbital-dm.conf`:
 
 ```ini
 [Autologin]
 User=dot
 # Optional; the default session otherwise.
-Session=dot-wayland
+Session=orbital-wayland
 # Optional: log the user in again whenever the session ends, unless it ended
 # within five seconds of being shown.
 Relogin=true

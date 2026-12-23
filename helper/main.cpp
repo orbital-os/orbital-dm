@@ -281,7 +281,7 @@ static std::vector<std::string> strings(const Json &array)
 int main()
 {
     orbital::base::Locale::setProcessLocale();
-    orbital::i18n::setDomain("dot-dm");
+    orbital::i18n::setDomain("orbital-dm");
 
     // The daemon's signalfd mask is inherited; without this SIGTERM never lands.
     sigset_t none;

@@ -120,8 +120,8 @@ bool Daemon::start()
 
     m_bus = base::dbus::Connection::system();
     if (m_bus) {
-        m_object = std::make_unique<base::dbus::Object>(m_bus, "/org/dot/DisplayManager",
-                                                        "org.dot.DisplayManager");
+        m_object = std::make_unique<base::dbus::Object>(m_bus, "/org/orbital/DisplayManager",
+                                                        "org.orbital.DisplayManager");
         m_object->addMethod("SwitchToGreeter", "", "",
                             [this](base::dbus::MethodCall &call) { switchToGreeter(call); });
         m_object->addMethod("SetBackgroundPicture", "h", "",
@@ -131,9 +131,9 @@ bool Daemon::start()
         m_object->addMethod("SetLanguage", "a{ss}", "",
                             [this](base::dbus::MethodCall &call) { setLanguage(call); });
     }
-    if (!m_bus || !m_object->publish() || !m_bus->requestName("org.dot.DisplayManager"))
+    if (!m_bus || !m_object->publish() || !m_bus->requestName("org.orbital.DisplayManager"))
         CF_WARNING(base::LogCategory::defaultCategory())
-                << "Cannot register org.dot.DisplayManager; sessions will end on screen";
+                << "Cannot register org.orbital.DisplayManager; sessions will end on screen";
 
     if (bootSplashRunning()) {
         m_bootSplash = true;

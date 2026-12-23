@@ -29,14 +29,14 @@ public:
 
     bool start();
 
-    // org.dot.DisplayManager.SwitchToGreeter: called by the session
+    // org.orbital.DisplayManager.SwitchToGreeter: called by the session
     // before it ends; replies once the login screen is up.
     void switchToGreeter(orbital::base::dbus::MethodCall &call);
-    // org.dot.DisplayManager.SetBackgroundPicture and SetBackgroundColor:
+    // org.orbital.DisplayManager.SetBackgroundPicture and SetBackgroundColor:
     // the caller's own desktop background, for the login screen to show.
     void setBackgroundPicture(orbital::base::dbus::MethodCall &call);
     void setBackgroundColor(orbital::base::dbus::MethodCall &call);
-    // org.dot.DisplayManager.SetLanguage: the caller's locale environment,
+    // org.orbital.DisplayManager.SetLanguage: the caller's locale environment,
     // for the login screen to follow.
     void setLanguage(orbital::base::dbus::MethodCall &call);
 

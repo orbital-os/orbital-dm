@@ -54,7 +54,7 @@ install(FILES data/dot-dm.pam DESTINATION ${CMAKE_INSTALL_FULL_SYSCONFDIR}/pam.d
         RENAME dot-dm)
 install(FILES data/dot-dm-greeter.pam DESTINATION ${CMAKE_INSTALL_FULL_SYSCONFDIR}/pam.d
         RENAME dot-dm-greeter)
-install(FILES data/org.dot.DisplayManager.conf
+install(FILES data/org.orbital.DisplayManager.conf
         DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/dbus-1/system.d)
 foreach(unit pipewire.socket pipewire.service pipewire-pulse.socket pipewire-pulse.service
         wireplumber.service filter-chain.service)

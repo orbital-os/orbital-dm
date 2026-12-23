@@ -5,7 +5,7 @@ session the user picks.
 
 ## Dependencies
 
-The base library of [orbital-toolkit](https://github.com/dot-linux/dot-toolkit)
+The base library of [orbital-toolkit](https://github.com/dot-linux/orbital-toolkit)
 and PAM; `orbital-compositor` at runtime. GoogleTest for the tests.
 
 ## Build

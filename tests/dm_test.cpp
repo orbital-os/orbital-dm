@@ -27,7 +27,7 @@
 #include "daemon/sessions.h"
 #include "daemon/state.h"
 
-using namespace dot;
+using namespace orbital;
 using namespace std::chrono_literals;
 using dm::Json;
 

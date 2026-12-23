@@ -14,7 +14,7 @@
 #include <thread>
 #include <unistd.h>
 
-using namespace dot;
+using namespace orbital;
 
 namespace dm {
 

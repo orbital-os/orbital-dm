@@ -54,7 +54,7 @@ std::string encodeLine(const Json &message)
 
 std::optional<Json> decodeLine(std::string_view line)
 {
-    auto document = Json::parse(dot::base::strings::trimmed(line));
+    auto document = Json::parse(orbital::base::strings::trimmed(line));
     if (!document || !document->isObject())
         return std::nullopt;
 

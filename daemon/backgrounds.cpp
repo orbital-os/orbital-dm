@@ -16,7 +16,7 @@
 #include "base/file.h"
 #include "base/settings.h"
 
-using namespace dot;
+using namespace orbital;
 
 namespace dm {
 

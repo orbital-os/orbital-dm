@@ -49,8 +49,8 @@ private:
     void dropClient();
     void dispatch(const Json &request);
 
-    dot::base::LocalServer m_server;
-    std::unique_ptr<dot::base::LocalSocket> m_client;
+    orbital::base::LocalServer m_server;
+    std::unique_ptr<orbital::base::LocalSocket> m_client;
     FrameReader m_reader;
     std::deque<Json> m_queued;
     std::string m_path;

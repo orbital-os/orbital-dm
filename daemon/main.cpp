@@ -12,7 +12,7 @@
 #include "config.h"
 #include "daemon.h"
 
-using namespace dot;
+using namespace orbital;
 
 int main(int argc, char *argv[])
 {

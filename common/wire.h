@@ -9,7 +9,7 @@
 
 namespace dm {
 
-using Json = dot::base::json::Value;
+using Json = orbital::base::json::Value;
 
 // greetd's framing (greetd_ipc::codec): native-endian u32 length, JSON object.
 constexpr uint32_t kMaxFrameSize = 64 * 1024;

@@ -13,7 +13,7 @@ include(GNUInstallDirs)
 option(BUILD_TESTING "Build the test suite" OFF)
 include(CTest)
 
-find_package(DotToolkit REQUIRED)
+find_package(OrbitalToolkit REQUIRED)
 find_library(PAM_LIBRARY pam)
 if(NOT PAM_LIBRARY)
     message(FATAL_ERROR "dot-dm needs libpam")
@@ -23,7 +23,7 @@ set(DM_HELPER_PATH ${CMAKE_INSTALL_FULL_LIBEXECDIR}/dot-dm-helper)
 set(DM_SESSION_WRAPPER ${CMAKE_INSTALL_FULL_LIBEXECDIR}/dot-dm-session)
 
 add_library(dot-dm-common STATIC common/wire.cpp)
-target_link_libraries(dot-dm-common PUBLIC Dot::ToolkitBase)
+target_link_libraries(dot-dm-common PUBLIC Orbital::ToolkitBase)
 
 add_executable(dot-dm
     daemon/backgrounds.cpp

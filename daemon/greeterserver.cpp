@@ -7,8 +7,8 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-using namespace dot;
-using dot::i18n::tr;
+using namespace orbital;
+using orbital::i18n::tr;
 
 namespace dm {
 

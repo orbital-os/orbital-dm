@@ -25,7 +25,7 @@
 
 #include "../common/wire.h"
 
-using dot::i18n::tr;
+using orbital::i18n::tr;
 using dm::Json;
 
 static constexpr size_t kMaxLine = 64 * 1024;
@@ -164,7 +164,7 @@ static void send(const Json &message)
 // PAM's text is the system's; the greeter's protocol carries UTF-8.
 static std::string text(const char *message)
 {
-    return dot::base::strings::sanitizedUtf8(message ? message : "");
+    return orbital::base::strings::sanitizedUtf8(message ? message : "");
 }
 
 static void fail(bool authentication, const std::string &message)
@@ -280,8 +280,8 @@ static std::vector<std::string> strings(const Json &array)
 
 int main()
 {
-    dot::base::Locale::setProcessLocale();
-    dot::i18n::setDomain("dot-dm");
+    orbital::base::Locale::setProcessLocale();
+    orbital::i18n::setDomain("dot-dm");
 
     // The daemon's signalfd mask is inherited; without this SIGTERM never lands.
     sigset_t none;

@@ -12,7 +12,7 @@ State::State(std::string path)
 void State::remember(const std::string &user, const std::string &session)
 {
     // Writing creates the directory as well.
-    dot::base::Settings settings(m_path);
+    orbital::base::Settings settings(m_path);
     settings.setValue("Last/User", user);
     settings.setValue("Sessions/" + user, session);
     settings.sync();

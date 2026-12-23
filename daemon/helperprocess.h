@@ -37,7 +37,7 @@ public:
     void setStopTimeout(std::chrono::milliseconds timeout) { m_stopTimeout = timeout; }
 
     // A timer that ends with this helper, for waits on its session.
-    dot::base::Timer *addTimer();
+    orbital::base::Timer *addTimer();
 
     std::string user() const { return m_user; }
     bool isAuthenticated() const { return m_authenticated; }
@@ -62,10 +62,10 @@ private:
     void failed(bool authentication, const std::string &message);
     void finished();
 
-    dot::base::Process m_process;
-    dot::base::Timer m_stopDeadline;
+    orbital::base::Process m_process;
+    orbital::base::Timer m_stopDeadline;
     std::chrono::milliseconds m_stopTimeout;
-    std::vector<std::unique_ptr<dot::base::Timer>> m_timers;
+    std::vector<std::unique_ptr<orbital::base::Timer>> m_timers;
     std::string m_buffer;
     std::string m_user;
     std::string m_sessionId;

@@ -31,7 +31,7 @@ public:
     // Copies the picture `file` reads, on a pool thread. done(false) for
     // anything but a readable regular file within kMaximumPictureSize. Of two
     // requests for one user, the later one wins whichever finishes first.
-    void setPicture(const std::string &user, dot::base::dbus::UnixFd file, std::function<void(bool)> done);
+    void setPicture(const std::string &user, orbital::base::dbus::UnixFd file, std::function<void(bool)> done);
     // #RGB, #RRGGBB or #AARRGGBB.
     bool setColor(const std::string &user, const std::string &color);
     // Locale environment variables (LANG, LANGUAGE, LC_*) for the login screen.
@@ -45,7 +45,7 @@ private:
     uint64_t m_lastRequest = 0;
     // The latest request for each user.
     std::map<std::string, uint64_t> m_latest;
-    std::map<uint64_t, dot::base::Job> m_copies;
+    std::map<uint64_t, orbital::base::Job> m_copies;
 };
 
 } // namespace dm
